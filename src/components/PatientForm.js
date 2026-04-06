@@ -370,15 +370,30 @@ function Field({ label, hint, tooltip, children }) {
 
 function InfoTooltip({ items }) {
   const [visible, setVisible] = useState(false);
+  const hideTimer = React.useRef(null);
+
+  const handleEnter = () => {
+    clearTimeout(hideTimer.current);
+    setVisible(true);
+  };
+
+  const handleLeave = () => {
+    hideTimer.current = setTimeout(() => setVisible(false), 150);
+  };
+
   return (
     <span
       className="tooltip-wrap"
-      onMouseEnter={() => setVisible(true)}
-      onMouseLeave={() => setVisible(false)}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
     >
       <span className="tooltip-icon">&#x2139;</span>
       {visible && (
-        <div className="tooltip-panel">
+        <div
+          className="tooltip-panel"
+          onMouseEnter={handleEnter}
+          onMouseLeave={handleLeave}
+        >
           {items.map((item) => (
             <div key={item.value} className="tooltip-row">{item.label}</div>
           ))}
