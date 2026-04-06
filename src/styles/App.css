@@ -5,8 +5,9 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
-  background: #f0f4f8;
-  color: #2d3748;
+  background: linear-gradient(160deg, #e8f0fe 0%, #f0f7ff 50%, #edf4f0 100%);
+  background-attachment: fixed;
+  color: #1e293b;
   line-height: 1.5;
 }
 
@@ -18,10 +19,32 @@ body {
 }
 
 .app-header {
-  background: linear-gradient(135deg, #0066cc 0%, #004a99 100%);
+  background: linear-gradient(135deg, #1a56db 0%, #0e3fa8 50%, #0a2d7a 100%);
   color: #fff;
   padding: 1.5rem 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 16px rgba(10, 45, 122, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle decorative circles in header */
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  pointer-events: none;
+}
+.app-header::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; left: 30%;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
 }
 
 .app-header-inner {
@@ -30,6 +53,8 @@ body {
   display: flex;
   align-items: center;
   gap: 1rem;
+  position: relative;
+  z-index: 1;
 }
 
 .app-logo { font-size: 2.5rem; }
@@ -38,11 +63,12 @@ body {
   margin: 0;
   font-size: 1.8rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .app-header p {
   margin: 0.25rem 0 0;
-  opacity: 0.85;
+  opacity: 0.8;
   font-size: 0.95rem;
 }
 
@@ -66,9 +92,10 @@ body {
 
 .form-area {
   background: #fff;
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 1.75rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(30, 41, 59, 0.09);
+  border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
 .result-area {
@@ -79,29 +106,54 @@ body {
 .app-footer {
   text-align: center;
   padding: 1rem;
-  color: #718096;
+  color: #94a3b8;
   font-size: 0.8rem;
   border-top: 1px solid #e2e8f0;
-  background: #fff;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(4px);
   margin-top: auto;
 }
 
 /* ── Form sections ────────────────────────────────────────────────────── */
+
+/* each section gets a distinct left-border accent colour */
 .form-section {
   border: 1px solid #e2e8f0;
+  border-left: 4px solid #1a56db;
   border-radius: 8px;
   padding: 1rem 1.25rem;
   margin-bottom: 1.25rem;
+  background: #fafcff;
+  transition: box-shadow 0.15s;
 }
+
+.form-section:hover {
+  box-shadow: 0 2px 12px rgba(26, 86, 219, 0.08);
+}
+
+/* alternate accent colours per section */
+.form-section:nth-child(2) { border-left-color: #0891b2; background: #f0fbff; }
+.form-section:nth-child(3) { border-left-color: #059669; background: #f0fdf8; }
+.form-section:nth-child(4) { border-left-color: #7c3aed; background: #faf5ff; }
+.form-section:nth-child(5) { border-left-color: #d97706; background: #fffbeb; }
+.form-section:nth-child(6) { border-left-color: #db2777; background: #fff0f6; }
+.form-section:nth-child(7) { border-left-color: #16a34a; background: #f0fdf4; }
 
 .form-section-legend {
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #0066cc;
+  letter-spacing: 0.06em;
+  color: #1a56db;
   padding: 0 0.5rem;
 }
+
+.form-section:nth-child(2) .form-section-legend { color: #0891b2; }
+.form-section:nth-child(3) .form-section-legend { color: #059669; }
+.form-section:nth-child(4) .form-section-legend { color: #7c3aed; }
+.form-section:nth-child(5) .form-section-legend { color: #d97706; }
+.form-section:nth-child(6) .form-section-legend { color: #db2777; }
+.form-section:nth-child(7) .form-section-legend { color: #16a34a; }
 
 .form-grid {
   display: grid;
@@ -120,12 +172,12 @@ body {
 .field-label {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #4a5568;
+  color: #374151;
 }
 
 .field-hint {
   font-size: 0.72rem;
-  color: #a0aec0;
+  color: #9ca3af;
   margin-top: -2px;
 }
 
@@ -135,17 +187,23 @@ body {
   width: 100%;
   padding: 6px 10px;
   border: 1px solid #cbd5e0;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 0.875rem;
-  color: #2d3748;
+  color: #1e293b;
   background: #fff;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.input-control:hover {
+  border-color: #93c5fd;
+  background: #f8faff;
 }
 
 .input-control:focus {
   outline: none;
-  border-color: #0066cc;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+  border-color: #1a56db;
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+  background: #fff;
 }
 
 /* ── Buttons ──────────────────────────────────────────────────────────── */
@@ -172,11 +230,18 @@ body {
 .btn:active  { transform: scale(0.98); }
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-.btn-primary { background: #0066cc; color: #fff; }
-.btn-primary:hover:not(:disabled) { background: #0055aa; }
+.btn-primary {
+  background: linear-gradient(135deg, #1a56db 0%, #1044c0 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(26, 86, 219, 0.35);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1044c0 0%, #0a2d7a 100%);
+  box-shadow: 0 4px 12px rgba(26, 86, 219, 0.45);
+}
 
-.btn-secondary { background: #e2e8f0; color: #4a5568; }
-.btn-secondary:hover:not(:disabled) { background: #cbd5e0; }
+.btn-secondary { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+.btn-secondary:hover:not(:disabled) { background: #e2e8f0; color: #1e293b; }
 
 /* ── Spinner ──────────────────────────────────────────────────────────── */
 .spinner {
